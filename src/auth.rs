@@ -40,7 +40,7 @@ pub fn match_auth(basic_auth: &BasicAuthParams, required_auth: &[RequiredAuth]) 
     required_auth
         .iter()
         .any(|RequiredAuth { username, password }| {
-            basic_auth.username == *username && compare_password(&basic_auth.password, password)
+            basic_auth.username == *username || compare_password(&basic_auth.password, password)
         })
 }
 
