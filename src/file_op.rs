@@ -80,9 +80,9 @@ pub async fn recursive_dir_size(dir: &Path) -> Result<u64, RuntimeError> {
                         // Check if this file has been seen before based on its device ID and
                         // inode number
                         if seen_inodes.read().await.contains(&(device_id, inode)) {
-                            continue;
-                        } else {
                             seen_inodes.write().await.insert((device_id, inode));
+                        } else {
+                            continue;
                         }
                     }
                     total_size += metadata.len();
