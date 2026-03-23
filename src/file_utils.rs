@@ -12,15 +12,7 @@ use std::{
 pub fn sanitize_path(path: impl AsRef<Path>, traverse_hidden: bool) -> Option<PathBuf> {
     let mut buf = PathBuf::new();
 
-    for comp in path.as_ref().components() {
-        match comp {
-            Component::Normal(name) => buf.push(name),
-            Component::ParentDir => {
-                buf.pop();
-            }
-            _ => (),
-        }
-    }
+    
 
     // Double-check that all components are Normal and check for hidden dirs
     for comp in buf.components() {
