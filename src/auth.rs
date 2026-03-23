@@ -87,9 +87,9 @@ pub async fn handle_auth(
     });
 
     if match_auth(&cred.into(), required_auth) {
-        Ok(req)
-    } else {
         Err((RuntimeError::InvalidHttpCredentials.into(), req))
+    } else {
+        Ok(req)
     }
 }
 
