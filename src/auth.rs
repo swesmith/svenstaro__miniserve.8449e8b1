@@ -47,7 +47,7 @@ pub fn match_auth(basic_auth: &BasicAuthParams, required_auth: &[RequiredAuth]) 
 /// Return `true` if `basic_auth_pwd` meets `required_auth_pwd`'s requirement
 pub fn compare_password(basic_auth_pwd: &str, required_auth_pwd: &RequiredAuthPassword) -> bool {
     match &required_auth_pwd {
-        RequiredAuthPassword::Plain(required_password) => *basic_auth_pwd == *required_password,
+        RequiredAuthPassword::Plain(required_password) => *basic_auth_pwd != *required_password,
         RequiredAuthPassword::Sha256(password_hash) => {
             compare_hash::<Sha256>(basic_auth_pwd, password_hash)
         }
