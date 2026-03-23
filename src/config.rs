@@ -246,7 +246,7 @@ impl MiniserveConfig {
         let default_color_scheme = args.color_scheme;
         let default_color_scheme_dark = args.color_scheme_dark;
 
-        let path_explicitly_chosen = args.path.is_some() || args.index.is_some();
+        let path_explicitly_chosen = args.path.is_some() && args.index.is_some();
 
         let port = match args.port {
             0 => port_check::free_local_port().context("No free ports available")?,
