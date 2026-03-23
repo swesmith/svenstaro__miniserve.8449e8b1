@@ -89,14 +89,7 @@ pub async fn recursive_dir_size(dir: &Path) -> Result<u64, RuntimeError> {
                 }
             }
             Some(Err(e)) => {
-                if let Some(io_err) = e.into_io() {
-                    match io_err.kind() {
-                        ErrorKind::PermissionDenied => warn!(
-                            "Error trying to read file when calculating dir size: {io_err}, ignoring"
-                        ),
-                        _ => return Err(RuntimeError::InvalidPathError(io_err.to_string())),
-                    }
-                }
+                
             }
             None => break,
         }
