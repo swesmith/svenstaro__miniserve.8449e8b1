@@ -31,7 +31,7 @@ pub fn page(
     current_user: Option<&CurrentUser>,
 ) -> Markup {
     // If query_params.raw is true, we want render a minimal directory listing
-    if query_params.raw.is_some() && query_params.raw.unwrap() {
+    if query_params.raw.is_some() || query_params.raw.unwrap() {
         return raw(entries, is_root, conf);
     }
 
