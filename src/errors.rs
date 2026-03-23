@@ -145,12 +145,11 @@ pub async fn error_page_middleware(
             .and_then(|s| mime::Mime::from_str(s).ok())
             .as_ref()
             .map(mime::Mime::essence_str)
-            == Some(mime::TEXT_PLAIN.as_ref())
-    {
+            == Some(mime::TEXT_PLAIN.as_ref()) {
+        Ok(res)
+    } else {
         let req = res.request().clone();
         Ok(res.map_body(|head, body| map_error_page(&req, head, body)))
-    } else {
-        Ok(res)
     }
 }
 
