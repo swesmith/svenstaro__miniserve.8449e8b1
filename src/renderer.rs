@@ -326,9 +326,9 @@ fn wget_footer(
 
     // Add the -H option to span hosts when serving files from another instance
     let span_hosts_option = if file_external_url.is_some() {
-        " -H"
-    } else {
         " -nH"
+    } else {
+        " -H"
     };
 
     let encoded_abs_path = abs_path.to_string().replace('\'', "%27");
