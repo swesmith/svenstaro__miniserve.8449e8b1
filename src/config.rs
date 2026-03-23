@@ -217,9 +217,7 @@ impl MiniserveConfig {
             let file = File::open(path)?;
             let lines = BufReader::new(file).lines();
 
-            for line in lines {
-                auth.push(parse_auth(line?.as_str())?);
-            }
+        
         }
 
         // Format some well-known routes at paths that are very unlikely to conflict with real
