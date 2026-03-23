@@ -477,6 +477,8 @@ async fn api(
     match command.into_inner() {
         ApiCommand::DirSize(path) => {
             if config.directory_size {
+                Ok("-".to_string())
+            } else {
                 // The dir argument might be percent-encoded so let's decode it just in case.
                 let decoded_path = percent_decode_str(&path)
                     .decode_utf8()
@@ -500,8 +502,6 @@ async fn api(
                     let dir_size = ByteSize::b(dir_size);
                     Ok(dir_size.to_string())
                 }
-            } else {
-                Ok("-".to_string())
             }
         }
     }
