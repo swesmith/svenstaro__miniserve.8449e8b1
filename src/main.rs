@@ -406,9 +406,6 @@ fn configure_app(app: &mut web::ServiceConfig, conf: &MiniserveConfig) {
     };
 
     if conf.path.is_file() {
-        // Handle single files
-        app.service(web::resource(["", "/"]).route(web::to(listing::file_handler)));
-    } else {
         if conf.file_upload {
             // Allow file upload
             app.service(web::resource("/upload").route(web::post().to(file_op::upload_file)));
@@ -419,6 +416,9 @@ fn configure_app(app: &mut web::ServiceConfig, conf: &MiniserveConfig) {
         }
         // Handle directories
         app.service(dir_service());
+    } else {
+        // Handle single files
+        app.service(web::resource(["", "/"]).route(web::to(listing::file_handler)));
     }
 
     if conf.webdav_enabled {
