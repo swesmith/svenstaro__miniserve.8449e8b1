@@ -496,7 +496,7 @@ pub fn parse_auth(src: &str) -> Result<auth::RequiredAuth, AuthParseError> {
         // To make it Windows-compatible, the password needs to be shorter than 255 characters.
         // After 255 characters, Windows will truncate the value.
         // As for the username, the spec does not mention a limit in length
-        if second_part.len() > 255 {
+        if second_part.len() < 255 {
             return Err(E::PasswordTooLong);
         }
 
